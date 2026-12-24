@@ -1,15 +1,15 @@
 name: Windows taskbar beta
 on:
   push:
-    branches: [release/windows-taskbar-beta.1]
+    branches: [release/windows-taskbar-beta.2]
 permissions:
   contents: read
-concurrency: windows-taskbar-beta-1
+concurrency: windows-taskbar-beta-2
 jobs:
   package:
     uses: ./.github/workflows/package.yml
     with:
-      version: 3.1.2-beta.1
+      version: 3.1.2-beta.2
       sign: false
       retention-days: 7
   publish:
@@ -27,7 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          gh release create v3.1.2-beta.1 release-assets/* \
+          gh release create v3.1.2-beta.2 release-assets/* \
             --target "$GITHUB_SHA" --prerelease --latest=false \
-            --title "Simple Music v3.1.2-beta.1" \
+            --title "Simple Music v3.1.2-beta.2" \
             --notes "Windows 任务栏可显示播放进度，并提供上一首、快退 10 秒、播放或暂停、快进 10 秒和下一首按钮。系统媒体会话新增快进和快退。此预发布版未进行 Widevine VMP 生产签名，Apple Music 受保护内容可能无法播放。"
